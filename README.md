@@ -19,7 +19,30 @@ $ npm install --save-dev eslint-plugin-indent-empty-lines
 
 ## Usage
 
-Add `indent-empty-lines` to the plugins section of your `.eslintrc` configuration file. You can omit the `eslint-plugin-` prefix:
+### Config - Flat (`eslint.config.js`)
+
+Extend `indentEmptyLinesPlugin.configs.recommended` to load the plugin with for default config.
+
+```js
+import indentEmptyLinesPlugin from 'eslint-plugin-indent-empty-lines';
+import js from '@eslint/js';
+
+export default [
+  js.configs.recommended,
+  indentEmptyLinesPlugin.configs.recommended,
+  {
+    rules: {
+      "indent-empty-lines/indent-empty-lines": ["warn", 2] // Use to configure the rule
+      // ...
+    },
+  },
+];
+```
+
+
+### Config - Legacy (`.eslintrc`)
+
+Add `indent-empty-lines` to the plugins section of the `.eslintrc` configuration file. You can omit the `eslint-plugin-` prefix:
 
 ```json
 {
@@ -29,13 +52,12 @@ Add `indent-empty-lines` to the plugins section of your `.eslintrc` configuratio
 }
 ```
 
-
 Then configure the rules you want to use under the rules section.
 
 ```json
 {
     "rules": {
-        "indent-empty-lines/indent-empty-lines": "warn"
+        "indent-empty-lines/indent-empty-lines": ["warn", 2]
     }
 }
 ```

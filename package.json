@@ -1,35 +1,52 @@
 {
   "name": "eslint-plugin-indent-empty-lines",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "description": "Enforce indention on empty lines",
-  "main": "lib/index.js",
+  "author": "Fun Maker <funmaker95@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/funmaker/eslint-plugin-indent-empty-lines#readme",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    "import": "./index.mjs",
+    "require": "./index.js"
+  },
   "scripts": {
-    "test": "mocha tests --recursive"
+    "build": "tsdown",
+    "lint": "eslint",
+    "lint-fix": "eslint --fix",
+    "test": "mocha 'tests/**/*.ts'"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/funmaker/eslint-plugin-indent-empty-lines.git"
   },
-  "author": "Fun Maker <funmaker95@gmail.com>",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/funmaker/eslint-plugin-indent-empty-lines/issues"
   },
-  "homepage": "https://github.com/funmaker/eslint-plugin-indent-empty-lines#readme",
   "devDependencies": {
-    "eslint": "^7.1.0",
-    "mocha": "^7.2.0"
+    "@eslint/compat": "^1.4.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.0.10",
+    "@typescript-eslint/eslint-plugin": "^8.53.1",
+    "@typescript-eslint/parser": "^8.53.1",
+    "mocha": "^11.7.5",
+    "tsdown": "^0.12.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   },
-  "dependencies": {},
+  "peerDependencies": {
+    "eslint": ">=9.0.0"
+  },
   "files": [
-    "lib/**/*"
+    "dist/**/*"
   ],
   "keywords": [
     "eslint",
     "eslintplugin",
     "eslint-plugin"
-  ],
-  "engines": {
-    "node": ">=0.10.0"
-  }
+  ]
 }
