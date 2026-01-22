@@ -1,14 +1,13 @@
 {
   "name": "eslint-plugin-indent-empty-lines",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Enforce indention on empty lines",
   "author": "Fun Maker <funmaker95@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/funmaker/eslint-plugin-indent-empty-lines#readme",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "exports": {
+    "types": "./dist/index.d.ts",
     "import": "./dist/index.mjs",
     "require": "./dist/index.js"
   },
